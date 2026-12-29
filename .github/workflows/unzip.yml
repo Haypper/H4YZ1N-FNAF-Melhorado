@@ -1,0 +1,31 @@
+name: unzip
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zip
+        run: |
+          if [ ! -f h4fnaf2-src.zip ]; then echo "sem zip"; exit 0; fi
+          mkdir -p /tmp/x
+          unzip -o h4fnaf2-src.zip -d /tmp/x
+          find /tmp/x -maxdepth 3 -print
+          SRC=/tmp/x
+          if [ ! -f "$SRC/index.html" ]; then D=$(find /tmp/x -maxdepth 3 -name index.html | head -n 1); if [ -n "$D" ]; then SRC=$(dirname "$D"); fi; fi
+          echo "SRC=$SRC"
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          rm -f h4fnaf2-src.zip
+          git checkout -- .github/workflows/unzip.yml 2>/dev/null || true
+          git config user.name "Haypper"
+          git config user.email "Haypper@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "H4 FNAF melhorado v1" || exit 0
+          git push
