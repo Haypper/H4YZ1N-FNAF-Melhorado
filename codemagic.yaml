@@ -9,7 +9,7 @@ workflows:
           set -e
           mkdir -p Payload/H4FNAF.app
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          swiftc -O -target arm64-apple-ios16.0 -sdk "$SDK" iOS/main.swift -o Payload/H4FNAF.app/H4FNAF
+          swiftc -parse-as-library -O -target arm64-apple-ios16.0 -sdk "$SDK" iOS/main.swift -o Payload/H4FNAF.app/H4FNAF
           cp iOS/Info.plist Payload/H4FNAF.app/
           cp iOS/game.html Payload/H4FNAF.app/
           xcrun ibtool --compile Payload/H4FNAF.app/LaunchScreen.storyboardc iOS/LaunchScreen.storyboard || true
